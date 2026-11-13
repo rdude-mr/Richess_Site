@@ -1,0 +1,3 @@
+import { Link } from 'react-router-dom'
+import { ArrowUpRight } from 'lucide-react'
+export function PriceTable({ rows }) { return <div className="price-table-wrap"><table className="price-table"><thead><tr><th>Услуга</th><th>Время</th><th>Стоимость</th><th></th></tr></thead><tbody>{rows.map(row => <tr key={row.service}><td><strong>{row.service}</strong></td><td>{row.duration}</td><td><strong>от {row.price.toLocaleString('ru-RU')} ₸</strong><small>{row.unit}</small></td><td><Link to="/contacts" aria-label={`Заказать: ${row.service}`}><ArrowUpRight size={19}/></Link></td></tr>)}</tbody></table></div> }
