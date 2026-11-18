@@ -1,0 +1,7 @@
+import { useMemo, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { Seo } from '../components/Seo.jsx'
+import { Breadcrumbs } from '../components/Breadcrumbs.jsx'
+import { ServiceCard } from '../components/ServiceCard.jsx'
+import { services, categories } from '../data/services.js'
+export default function Services() { const [category, setCategory] = useState('Все услуги'); const filtered = useMemo(() => category === 'Все услуги' ? services : services.filter(s => s.category === category), [category]); return <><Seo title="Услуги клининга" description="Поддерживающая и генеральная уборка, уборка после ремонта, офисный клининг, химчистка мебели и мытьё окон в Астане."/><div className="container"><div className="page-heading"><Breadcrumbs items={[{label:'Услуги'}]}/><span className="eyebrow">Услуги Ричесс</span><h1>Чистота для каждого пространства</h1><p>Выберите подходящий формат уборки. Стоимость согласуем заранее, а средства и инвентарь уже включены.</p></div><div className="filter-row" role="group" aria-label="Фильтр по категориям">{categories.map(c=><button className={`filter-pill ${category===c?'active':''}`} onClick={()=>setCategory(c)} key={c} aria-pressed={category===c}>{c}</button>)}</div><div className="service-grid">{filtered.map(s=><ServiceCard key={s.slug} service={s}/>)}</div><p style={{textAlign:'center',color:'#7c8981',fontSize:13,marginTop:35}}>Не уверены, что выбрать? <Link className="text-link" to="/contacts">Поможем подобрать услугу <span>→</span></Link></p></div></> }
