@@ -1,0 +1,13 @@
+{
+  "version": 2,
+  "skills": {
+    "platform-design": {
+      "source": "nexu-io/openmotion",
+      "commit": "05a28737dc8e12da3909219b81eda812c99a112e",
+      "sourceType": "github",
+      "skillPath": "library/design/skills/platform-design/SKILL.md",
+      "computedHash": "9d8c1a38843e09ddc9c2710f521eeb8848d526f031d80b451e1c96486ab2e074",
+      "installMode": "copy"
+    }
+  }
+}

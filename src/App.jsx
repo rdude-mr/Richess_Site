@@ -17,7 +17,7 @@ const Contacts = lazy(() => import('./pages/Contacts.jsx'))
 const NotFound = lazy(() => import('./pages/NotFound.jsx'))
 
 function App() {
-  return <><ScrollToTop /><Header /><main><Suspense fallback={<div className="page-loader" aria-label="Загрузка">Загружаем чистоту…</div>}><Routes>
+  return <><ScrollToTop /><a className="skip-link" href="#main-content">К основному содержимому</a><Header /><main id="main-content" tabIndex="-1"><Suspense fallback={<div className="page-loader" aria-label="Загрузка">Загружаем чистоту…</div>}><Routes>
     <Route path="/" element={<Home />} /><Route path="/services" element={<Services />} /><Route path="/services/:slug" element={<ServiceDetail />} />
     <Route path="/calculator" element={<Calculator />} /><Route path="/prices" element={<Prices />} /><Route path="/gallery" element={<Gallery />} />
     <Route path="/reviews" element={<Reviews />} /><Route path="/about" element={<About />} /><Route path="/faq" element={<FAQ />} />
